@@ -27,9 +27,7 @@ end)
 core.register_on_leaveplayer(function(player)
 	local name = player:get_player_name()
 	local data = players[name]
-	if data and data.entity then
-		data.entity:_remove()
-	end
+	data.entity:_remove()
 	players[name] = nil
 end)
 
@@ -107,9 +105,7 @@ function visible_wielditem.set_visibility(player, visible)
 	local data = get_player_data(player)
 	if not data then return end
 	data.visible = visible
-	if data.entity then
-		data.entity:_refresh()
-	end
+	data.entity:_refresh()
 end
 
 function visible_wielditem.is_visible(player)
