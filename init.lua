@@ -103,12 +103,14 @@ end
 function visible_wielditem.set_visibility(player, visible)
 	assert(type(visible) == "boolean")
 	local data = get_player_data(player)
+	if not data then return end
 	data.visible = visible
 	data.entity:_refresh()
 end
 
 function visible_wielditem.is_visible(player)
-	return get_player_data(player).visible
+	local data = get_player_data(player)
+	return data and data.visible or false
 end
 
 core.register_entity(entity_name, {
